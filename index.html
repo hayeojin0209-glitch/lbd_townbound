@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LBD WINTER TOWNBOUND | 이동 및 교통 안내 매뉴얼</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat (Title) & Noto Sans KR (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#3E271E',      // 딥 에스프레소 브라운
+                            main: '#4A3326',      // 메인 딥 브라운 (히어로 배경)
+                            wood: '#8B654E',      // 포인트 우드 브라운
+                            lightWood: '#C2A894', // 은은한 우드 톤
+                            bg: '#FBF8F3',        // 따뜻한 오프화이트 배경
+                            card: '#FFFFFF',      // 화이트 카드
+                            beige: '#F5EFE6',     // 따뜻한 베이지 포인트 배경
+                            border: '#E8DFD5',    // 부드러운 베이지 보더
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Montserrat', 'Noto Sans KR', 'sans-serif'],
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 부드러운 스크롤 및 기본 설정 */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FBF8F3;
+            color: #3E271E;
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 카드 호버 애니메이션 */
+        .info-card {
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px -10px rgba(62, 39, 30, 0.12);
+        }
+
+        /* 토스트 알림 애니메이션 */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+            pointer-events: auto;
+        }
+        #toast.hide {
+            opacity: 0;
+            transform: translate(-50%, 24px);
+            pointer-events: none;
+        }
+
+        /* 메인 CTA 버튼 반짝임/호버 효과 */
+        .btn-pill-primary {
+            background-color: #4A3326;
+            color: #FFFFFF;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 20px rgba(74, 51, 38, 0.25);
+        }
+        .btn-pill-primary:hover {
+            background-color: #3E271E;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(62, 39, 30, 0.35);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-wood selection:text-white">
+
+    <!-- 히어로 섹션 -->
+    <header class="relative bg-brand-main text-white pt-16 sm:pt-24 overflow-hidden">
+        <!-- 상단 타이틀 텍스트 영역 -->
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <p class="text-sm sm:text-base font-medium tracking-wide text-brand-beige/90 mb-3">
+                LBD 10기 겨울 여행
+            </p>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight leading-tight mb-5 text-white drop-shadow-sm">
+                LBD WINTER TOWNBOUND
+            </h1>
+            <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-sm sm:text-lg font-medium text-brand-beige mb-2">
+                <span>2027. 01. 16(토) – 17(일) 1박 2일</span>
+                <span class="hidden sm:inline text-brand-wood">•</span>
+                <span class="text-brand-lightWood font-semibold">이동 및 교통 안내 매뉴얼</span>
+            </div>
+            <p class="text-xs sm:text-sm text-brand-beige/75 mt-2">
+                LBD Townbound in 파주
+            </p>
+        </div>
+
+        <!-- 히어로 하단 눈 덮인 A프레임 코티지 & 전나무 숲 SVG 일러스트 -->
+        <div class="relative w-full mt-8 sm:mt-12 leading-none">
+            <svg viewBox="0 0 1440 310" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block select-none" preserveAspectRatio="xMidYMax slice">
+                <!-- 뒷배경 연한 브라운 전나무 실루엣 (깊이감) -->
+                <g fill="#5A3F30" opacity="0.7">
+                    <polygon points="40,220 65,120 90,220"/>
+                    <polygon points="130,220 165,95 200,220"/>
+                    <polygon points="240,220 270,130 300,220"/>
+                    <polygon points="340,220 375,110 410,220"/>
+                    <polygon points="460,220 490,135 520,220"/>
+                    <polygon points="560,220 590,115 620,220"/>
+                    <polygon points="820,220 850,115 880,220"/>
+                    <polygon points="920,220 950,135 980,220"/>
+                    <polygon points="1030,220 1065,110 1100,220"/>
+                    <polygon points="1140,220 1170,130 1200,220"/>
+                    <polygon points="1240,220 1275,95 1310,220"/>
+                    <polygon points="1350,220 1375,120 1400,220"/>
+                </g>
+
+                <!-- 앞배경 진한 전나무 숲 + 눈 덮인 꼭대기 -->
+                <!-- 좌측 나무들 -->
+                <g transform="translate(30, 0)">
+                    <polygon points="0,225 26,135 52,225" fill="#2A1912"/>
+                    <polygon points="18,162 26,135 34,162 26,156" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(95, 0)">
+                    <polygon points="0,225 32,105 64,225" fill="#23140E"/>
+                    <polygon points="20,150 32,105 44,150 32,141" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(175, 0)">
+                    <polygon points="0,225 28,125 56,225" fill="#2A1912"/>
+                    <polygon points="19,156 28,125 37,156 28,150" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(260, 0)">
+                    <polygon points="0,225 35,98 70,225" fill="#23140E"/>
+                    <polygon points="22,145 35,98 48,145 35,136" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(360, 0)">
+                    <polygon points="0,225 25,135 50,225" fill="#2A1912"/>
+                    <polygon points="16,166 25,135 34,166 25,160" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(445, 0)">
+                    <polygon points="0,225 34,102 68,225" fill="#23140E"/>
+                    <polygon points="21,148 34,102 47,148 34,139" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(530, 0)">
+                    <polygon points="0,225 26,130 52,225" fill="#2A1912"/>
+                    <polygon points="17,162 26,130 35,162 26,156" fill="#FBF8F3"/>
+                </g>
+
+                <!-- 우측 나무들 -->
+                <g transform="translate(858, 0)">
+                    <polygon points="0,225 26,130 52,225" fill="#2A1912"/>
+                    <polygon points="17,162 26,130 35,162 26,156" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(927, 0)">
+                    <polygon points="0,225 34,102 68,225" fill="#23140E"/>
+                    <polygon points="21,148 34,102 47,148 34,139" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(1030, 0)">
+                    <polygon points="0,225 25,135 50,225" fill="#2A1912"/>
+                    <polygon points="16,166 25,135 34,166 25,160" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(1110, 0)">
+                    <polygon points="0,225 35,98 70,225" fill="#23140E"/>
+                    <polygon points="22,145 35,98 48,145 35,136" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(1209, 0)">
+                    <polygon points="0,225 28,125 56,225" fill="#2A1912"/>
+                    <polygon points="19,156 28,125 37,156 28,150" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(1281, 0)">
+                    <polygon points="0,225 32,105 64,225" fill="#23140E"/>
+                    <polygon points="20,150 32,105 44,150 32,141" fill="#FBF8F3"/>
+                </g>
+                <g transform="translate(1358, 0)">
+                    <polygon points="0,225 26,135 52,225" fill="#2A1912"/>
+                    <polygon points="18,162 26,135 34,162 26,156" fill="#FBF8F3"/>
+                </g>
+
+                <!-- 설원 지형 (중간 눈 언덕) -->
+                <path d="M0,218 Q360,205 720,215 Q1080,225 1440,210 L1440,310 L0,310 Z" fill="#EFE8DF"/>
+
+                <!-- 중앙 호수 (오두막 반사 영역) -->
+                <ellipse cx="720" cy="248" rx="220" ry="34" fill="#8B654E" opacity="0.55"/>
+                <ellipse cx="720" cy="248" rx="195" ry="26" fill="#704F3C" opacity="0.65"/>
+
+                <!-- 호수에 비친 오두막 반사 (뒤집힌 실루엣) -->
+                <g opacity="0.28" transform="translate(0, 444) scale(1, -1)">
+                    <polygon points="720,76 626,222 814,222" fill="#23140E"/>
+                    <polygon points="720,90 644,222 796,222" fill="#5D4031"/>
+                    <rect x="698" y="128" width="44" height="30" rx="2" fill="#FCE59B"/>
+                    <rect x="742" y="176" width="26" height="24" rx="2" fill="#FCE59B"/>
+                </g>
+
+                <!-- 중앙 눈 덮인 A프레임 코티지(오두막) -->
+                <g id="cottage">
+                    <!-- 굴뚝 -->
+                    <rect x="652" y="114" width="12" height="32" fill="#2A1912"/>
+                    <rect x="650" y="112" width="16" height="4" rx="1" fill="#FBF8F3"/>
+                    <!-- 지붕 어두운 베이스 -->
+                    <polygon points="720,70 618,224 822,224" fill="#23140E"/>
+                    <!-- 오두막 전면 나무 벽면 -->
+                    <polygon points="720,92 642,224 798,224" fill="#6D4C3A"/>
+                    <!-- 세로 나무 판자 디테일 -->
+                    <line x1="680" y1="160" x2="680" y2="224" stroke="#53382A" stroke-width="2"/>
+                    <line x1="700" y1="126" x2="700" y2="224" stroke="#53382A" stroke-width="2"/>
+                    <line x1="720" y1="92" x2="720" y2="224" stroke="#53382A" stroke-width="2"/>
+                    <line x1="740" y1="126" x2="740" y2="224" stroke="#53382A" stroke-width="2"/>
+                    <line x1="760" y1="160" x2="760" y2="224" stroke="#53382A" stroke-width="2"/>
+
+                    <!-- 두꺼운 눈 덮인 A프레임 지붕 -->
+                    <path d="M720,66 L618,224 L636,224 L720,92 L804,224 L822,224 Z" fill="#FBF8F3"/>
+
+                    <!-- 2층 따뜻한 불빛 창문 -->
+                    <rect x="698" y="128" width="44" height="30" rx="2" fill="#3E271E"/>
+                    <rect x="701" y="131" width="17" height="24" fill="#FDE69F"/>
+                    <rect x="722" y="131" width="17" height="24" fill="#FDE69F"/>
+
+                    <!-- 작은 테라스 난간 -->
+                    <rect x="688" y="160" width="64" height="5" rx="1" fill="#3E271E"/>
+                    <line x1="696" y1="165" x2="696" y2="174" stroke="#3E271E" stroke-width="2.5"/>
+                    <line x1="708" y1="165" x2="708" y2="174" stroke="#3E271E" stroke-width="2.5"/>
+                    <line x1="720" y1="165" x2="720" y2="174" stroke="#3E271E" stroke-width="2.5"/>
+                    <line x1="732" y1="165" x2="732" y2="174" stroke="#3E271E" stroke-width="2.5"/>
+                    <line x1="744" y1="165" x2="744" y2="174" stroke="#3E271E" stroke-width="2.5"/>
+                    <rect x="686" y="173" width="68" height="4" rx="1" fill="#2A1912"/>
+
+                    <!-- 1층 출입문 & 리스 -->
+                    <path d="M674,224 L674,192 C674,184 698,184 698,192 L698,224 Z" fill="#4A3326" stroke="#2A1912" stroke-width="2.5"/>
+                    <circle cx="686" cy="202" r="5" fill="none" stroke="#6E7F56" stroke-width="2.5"/>
+                    <circle cx="693" cy="212" r="1.8" fill="#FDE69F"/>
+
+                    <!-- 1층 오른쪽 따뜻한 창문 -->
+                    <rect x="740" y="182" width="28" height="24" rx="2" fill="#3E271E"/>
+                    <rect x="743" y="185" width="10" height="18" fill="#FDE69F"/>
+                    <rect x="755" y="185" width="10" height="18" fill="#FDE69F"/>
+
+                    <!-- 오두막 옆 장작 더미 -->
+                    <g transform="translate(808, 200)">
+                        <circle cx="6" cy="18" r="5" fill="#7C5642" stroke="#3E271E" stroke-width="1.5"/>
+                        <circle cx="17" cy="18" r="5" fill="#8B654E" stroke="#3E271E" stroke-width="1.5"/>
+                        <circle cx="28" cy="18" r="5" fill="#7C5642" stroke="#3E271E" stroke-width="1.5"/>
+                        <circle cx="11" cy="9" r="5" fill="#8B654E" stroke="#3E271E" stroke-width="1.5"/>
+                        <circle cx="22" cy="9" r="5" fill="#6D4C3A" stroke="#3E271E" stroke-width="1.5"/>
+                        <circle cx="16.5" cy="0" r="5" fill="#7C5642" stroke="#3E271E" stroke-width="1.5"/>
+                        <!-- 장작 위 소복한 눈 -->
+                        <path d="M9,-4 Q16.5,-9 24,-4 Z" fill="#FBF8F3"/>
+                    </g>
+                </g>
+
+                <!-- 본문 배경(#FBF8F3)과 부드럽게 연결되는 곡선 -->
+                <path d="M0,256 Q360,228 720,270 Q1080,228 1440,256 L1440,310 L0,310 Z" fill="#FBF8F3"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-5 sm:px-8 -mt-4 sm:-mt-6 pb-20 relative z-20">
+
+        <!-- 상단 포인트 참가 신청 CTA 버튼 (캡처본의 중앙 필 버튼 스타일) -->
+        <div class="flex justify-center mb-12 sm:mb-14">
+            <a href="https://lbd-winter-townbound.netlify.app/" target="_blank" rel="noopener noreferrer"
+               class="btn-pill-primary inline-flex items-center gap-2 px-9 py-3.5 rounded-full text-sm sm:text-base font-bold tracking-tight">
+                <span>참가 신청하기</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- 1. 숙소 정보 카드 (Venue Information) -->
+        <section aria-labelledby="venue-heading" class="mb-10 sm:mb-14">
+            <div class="flex items-center gap-2.5 mb-4 px-1">
+                <span class="w-1.5 h-5 rounded-full bg-brand-wood"></span>
+                <h2 id="venue-heading" class="text-lg sm:text-xl font-bold text-brand-dark tracking-tight">
+                    숙소 정보
+                </h2>
+            </div>
+
+            <div class="info-card bg-brand-card rounded-2xl border border-brand-border p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <!-- 숙소명 & 주소 -->
+                    <div class="space-y-3">
+                        <div class="inline-block px-3 py-1 rounded-full bg-brand-beige text-brand-wood text-xs font-bold tracking-wide">
+                            WORKSHOP VENUE
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-brand-dark tracking-tight">
+                            파주 코티지 펜션 <span class="text-brand-wood font-semibold text-xl sm:text-2xl">(화이트)</span>
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                            <div class="flex items-center gap-1.5 text-brand-main font-medium text-sm sm:text-base">
+                                <svg class="w-4 h-4 text-brand-wood shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                                </svg>
+                                <span id="venue-address">경기 파주시 운정1길 91-40</span>
+                            </div>
+
+                            <!-- 주소 복사 버튼 -->
+                            <button type="button" id="copy-btn" onclick="copyAddress()"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-beige hover:bg-brand-border text-brand-dark text-xs font-semibold transition-colors cursor-pointer">
+                                <svg id="copy-icon" class="w-3.5 h-3.5 text-brand-wood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/>
+                                </svg>
+                                <span id="copy-text">주소 복사</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 바로가기 버튼 2개 -->
+                    <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+                        <a href="https://www.airbnb.co.kr/rooms/1327162730282174623?source_impression_id=p3_1798263019_P3VDGlYMK2AGYhNg"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-main hover:bg-brand-dark text-white text-sm font-semibold transition-colors">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+                            </svg>
+                            <span>에어비앤비 상세보기</span>
+                            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                            </svg>
+                        </a>
+
+                        <a href="https://www.instagram.com/cottage_paju?igsh=bmZuYWh3MXl6ZThl&utm_source=qr"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-beige hover:bg-brand-border text-brand-dark border border-brand-border text-sm font-semibold transition-colors">
+                            <svg class="w-4 h-4 text-brand-wood shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            <span>인스타그램 (@cottage_paju)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 이동 옵션 안내 섹션 (Transportation Options) -->
+        <section aria-labelledby="transport-heading" class="mb-14">
+            <div class="flex items-center gap-2.5 mb-4 px-1">
+                <span class="w-1.5 h-5 rounded-full bg-brand-wood"></span>
+                <h2 id="transport-heading" class="text-lg sm:text-xl font-bold text-brand-dark tracking-tight">
+                    이동 옵션 안내
+                </h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- 옵션 1: 단체 이동 (추천) -->
+                <div class="info-card bg-brand-card rounded-2xl border-2 border-brand-wood/40 p-6 sm:p-8 shadow-sm relative overflow-hidden">
+                    <!-- 상단 헤더 & 추천 배지 -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-main text-white text-xs font-bold">
+                                01
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-bold text-brand-dark">
+                                단체 이동
+                            </h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-main text-white text-xs font-bold">
+                            <svg class="w-3 h-3 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            추천
+                        </span>
+                    </div>
+
+                    <!-- 직관적인 가로(데스크톱) / 세로(모바일) 타임라인 UI -->
+                    <div class="bg-brand-bg rounded-xl border border-brand-border p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-2">
+                            <!-- Step 1: 용산역 -->
+                            <div class="flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 flex-1">
+                                <div class="w-10 h-10 rounded-full bg-white border-2 border-brand-main flex items-center justify-center shrink-0 shadow-sm">
+                                    <svg class="w-5 h-5 text-brand-main" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h8m-4 4v3m-5 0h10a2 2 0 002-2V6a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-brand-dark text-sm sm:text-base">용산역</p>
+                                    <p class="text-xs text-brand-wood font-medium">출발</p>
+                                </div>
+                            </div>
+
+                            <!-- 연결선: 경의중앙선 -->
+                            <div class="flex sm:flex-col items-center justify-center gap-1.5 px-2 sm:px-0 sm:flex-[1.3] ml-5 sm:ml-0 border-l-2 sm:border-l-0 border-dashed border-brand-wood/40 pl-5 sm:pl-0 py-1 sm:py-0">
+                                <span class="px-2.5 py-0.5 rounded-full bg-brand-beige border border-brand-border text-brand-main text-xs font-semibold whitespace-nowrap">
+                                    경의중앙선 · 약 1시간 1분
+                                </span>
+                                <div class="hidden sm:flex items-center w-full mt-1">
+                                    <div class="h-0.5 flex-grow border-t-2 border-dashed border-brand-wood/50"></div>
+                                    <svg class="w-3.5 h-3.5 text-brand-wood -ml-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: 운정역 -->
+                            <div class="flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 flex-1">
+                                <div class="w-10 h-10 rounded-full bg-brand-beige border-2 border-brand-wood flex items-center justify-center shrink-0 shadow-sm">
+                                    <svg class="w-5 h-5 text-brand-wood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-brand-dark text-sm sm:text-base">운정역</p>
+                                    <p class="text-xs text-brand-wood font-medium">전체 인원 집결</p>
+                                </div>
+                            </div>
+
+                            <!-- 연결선: 도보 -->
+                            <div class="flex sm:flex-col items-center justify-center gap-1.5 px-2 sm:px-0 sm:flex-1 ml-5 sm:ml-0 border-l-2 sm:border-l-0 border-dashed border-brand-wood/40 pl-5 sm:pl-0 py-1 sm:py-0">
+                                <span class="px-2.5 py-0.5 rounded-full bg-brand-beige border border-brand-border text-brand-main text-xs font-semibold whitespace-nowrap">
+                                    도보 약 10분
+                                </span>
+                                <div class="hidden sm:flex items-center w-full mt-1">
+                                    <div class="h-0.5 flex-grow border-t-2 border-dashed border-brand-wood/50"></div>
+                                    <svg class="w-3.5 h-3.5 text-brand-wood -ml-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: 파주 코티지 펜션 -->
+                            <div class="flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 flex-1">
+                                <div class="w-10 h-10 rounded-full bg-brand-main flex items-center justify-center shrink-0 shadow-sm">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-brand-dark text-sm sm:text-base">코티지 펜션</p>
+                                    <p class="text-xs text-brand-wood font-medium">도착</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 옵션 2 & 3 (2열 반응형 그리드) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- 옵션 2: 직접 이동 (지하철 이용) -->
+                    <div class="info-card bg-brand-card rounded-2xl border border-brand-border p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-3.5">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-beige text-brand-main border border-brand-border text-xs font-bold">
+                                    02
+                                </span>
+                                <h3 class="text-lg font-bold text-brand-dark">
+                                    직접 이동 <span class="text-sm font-medium text-brand-wood">(지하철 이용)</span>
+                                </h3>
+                            </div>
+                            <p class="text-sm sm:text-base text-brand-main/90 leading-relaxed">
+                                개별적으로 지하철을 이용해 이동하신 뒤, <strong class="text-brand-dark font-semibold">‘운정역’</strong>에서 전체 인원과 집결하여 함께 도보로 이동(약 10분)합니다.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3.5 border-t border-brand-border/70 flex items-center gap-2 text-xs font-medium text-brand-wood">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>집결 시각은 추후 단체 공지방에서 안내 예정</span>
+                        </div>
+                    </div>
+
+                    <!-- 옵션 3: 직접 이동 (자가용 이용) -->
+                    <div class="info-card bg-brand-card rounded-2xl border border-brand-border p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-3.5">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-beige text-brand-main border border-brand-border text-xs font-bold">
+                                    03
+                                </span>
+                                <h3 class="text-lg font-bold text-brand-dark">
+                                    직접 이동 <span class="text-sm font-medium text-brand-wood">(자가용 이용)</span>
+                                </h3>
+                            </div>
+                            <p class="text-sm sm:text-base text-brand-main/90 leading-relaxed">
+                                자차로 이동하시는 경우 원활한 주차 및 입실 안내를 위해 <strong class="text-brand-dark font-semibold">운영팀에 별도로 연락</strong>해 주시기 바랍니다.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3.5 border-t border-brand-border/70 flex items-center gap-2 text-xs font-medium text-brand-wood">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>네비게이션 검색: 경기 파주시 운정1길 91-40</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 하단 참가 신청 CTA 섹션 -->
+        <section class="text-center bg-brand-beige/70 rounded-2xl border border-brand-border px-6 py-10 sm:py-12">
+            <h2 class="text-xl sm:text-2xl font-bold text-brand-dark mb-2 tracking-tight">
+                함께 떠날 준비가 되셨나요?
+            </h2>
+            <p class="text-sm sm:text-base text-brand-wood mb-7">
+                아직 참가 신청을 완료하지 않으셨다면 아래 버튼을 통해 신청해 주세요.
+            </p>
+            <a href="https://lbd-winter-townbound.netlify.app/" target="_blank" rel="noopener noreferrer"
+               class="btn-pill-primary inline-flex items-center gap-2 px-10 py-4 rounded-full text-base font-bold tracking-tight">
+                <span>참가 신청하기</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+            </a>
+        </section>
+    </main>
+
+    <!-- 4. 푸터 (Footer) -->
+    <footer class="bg-brand-beige/50 border-t border-brand-border py-8 text-center px-6">
+        <p class="text-xs sm:text-sm font-medium text-brand-wood tracking-wide">
+            LBD 10기 &nbsp;|&nbsp; LBD Townbound in 파주 · 2027. 01. 16 – 17
+        </p>
+    </footer>
+
+    <!-- 주소 복사 완료 토스트 알림 -->
+    <div id="toast" role="status" aria-live="polite"
+         class="hide fixed bottom-6 left-1/2 z-50 flex items-center gap-2 px-5 py-3 rounded-full bg-brand-dark text-white text-sm font-semibold shadow-xl">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+        </svg>
+        <span>주소가 클립보드에 복사되었습니다!</span>
+    </div>
+
+    <script>
+        /**
+         * 숙소 주소를 클립보드에 복사하고 버튼 및 토스트 알림으로 피드백을 제공합니다.
+         * iFrame 환경을 고려하여 document.execCommand('copy')를 안전하게 사용합니다.
+         */
+        let toastTimer = null;
+        let btnResetTimer = null;
+
+        function copyAddress() {
+            const addressText = document.getElementById('venue-address').innerText.trim();
+            const copyBtnText = document.getElementById('copy-text');
+            const copyBtn = document.getElementById('copy-btn');
+            const toast = document.getElementById('toast');
+
+            // 임시 textarea를 활용한 호환성 높은 복사 처리
+            const tempInput = document.createElement('textarea');
+            tempInput.value = addressText;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.focus();
+            tempInput.select();
+
+            try {
+                document.execCommand('copy');
+                showCopyFeedback(copyBtn, copyBtnText, toast);
+            } catch (err) {
+                // fallback: navigator.clipboard 시도
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(addressText).then(() => {
+                        showCopyFeedback(copyBtn, copyBtnText, toast);
+                    });
+                }
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        function showCopyFeedback(copyBtn, copyBtnText, toast) {
+            // 버튼 텍스트 및 스타일 일시 변경
+            copyBtnText.textContent = '복사 완료!';
+            copyBtn.classList.remove('bg-brand-beige', 'text-brand-dark');
+            copyBtn.classList.add('bg-brand-main', 'text-white');
+
+            // 토스트 알림 표시
+            toast.classList.remove('hide');
+            toast.classList.add('show');
+
+            // 기존 타이머 초기화 후 재설정
+            if (toastTimer) clearTimeout(toastTimer);
+            if (btnResetTimer) clearTimeout(btnResetTimer);
+
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+            }, 2400);
+
+            btnResetTimer = setTimeout(() => {
+                copyBtnText.textContent = '주소 복사';
+                copyBtn.classList.remove('bg-brand-main', 'text-white');
+                copyBtn.classList.add('bg-brand-beige', 'text-brand-dark');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
